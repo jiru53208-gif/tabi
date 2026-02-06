@@ -1,0 +1,511 @@
+@charset "utf-8";
+@import url('https://fonts.googleapis.com/css2?family=Caveat&display=swap');
+*,
+::before,
+::after{
+    padding: 0;
+    margin: 0;
+}
+
+.page-background {
+  /* ↓ これらを追加して画面全体に広げる */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* 他の要素より後ろへ */
+  pointer-events: none; /* クリックを邪魔しないようにする */
+
+  /* 元の設定 */
+  background-color: #FAF7E1;
+  opacity: 0.2;
+  background-size: 38px 38px;
+  background-image: repeating-linear-gradient(0deg, #9196ff, #9196ff 1.9px, #FAF7E1 1.9px, #FAF7E1);
+}
+  img{
+    max-width: 100%;
+}
+
+header{
+    background-color: rgba(236, 236, 236, 0.596);
+    padding: 20px 50px;
+
+    display: flex;
+    justify-content: space-between; 
+     /* 上下の高さを中央 */
+    align-items: center;          
+}
+
+.header_logo{
+    display: block;
+    width: 500px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: -150px;
+}
+/* ナビゲーション */
+.site-menu ul{
+    display: flex;
+  align-items: center;
+  padding:30px 100px;
+      
+}
+.site-menu ul li{
+   margin-left: 30px;
+   margin-right: 0;
+}
+
+
+ul,ol{
+    list-style: none;
+}
+
+
+a{ color: #8B8B8B;
+    
+  font-family:'Caveat', cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 30px;
+  text-decoration: none;
+}
+
+.button03 {
+    padding-bottom: 5px;
+    position: relative;
+  }
+
+.button03::before {
+    background: #d8d8d8;
+    content: '';
+    width: 100%;
+    height: 2px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    transform-origin: right top;
+    transform: scale(0, 1);
+    transition: transform .3s;
+  }
+  .button03:hover::before {
+    transform-origin: center top;
+    transform: scale(1, 1);
+  }
+
+
+/* お店画像 */
+.flex-row-container {
+    display: flex;
+  }
+  .flex-row-container img{
+    height: 100%;
+    /* object-fit: contain; */
+  }
+  .flex-row-container a{
+    max-width: 100%;
+  }
+  .flex-column-container {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+  }
+  
+/* お店画像ホバー */
+.flex-column-container a img{
+    position:relative;
+	top:0;
+  transition: top 0.3s ease;
+}
+
+.cafe:hover img{
+    top:-20px;
+	transition:0.2s;
+}
+
+.gyoza:hover{
+    top:-20px;
+	transition:0.2s;
+}
+
+.mochi:hover img{
+    top:-20px;
+	transition:0.2s;
+}
+
+.burger:hover{
+    top:-20px;
+	transition:0.2s;
+}
+.uni:hover{
+    top:-20px;
+	transition:0.2s;
+}
+.korokke:hover{
+    top:-20px;
+	transition:0.2s;
+}
+
+/* お店画像サイズ変更 */
+.cafe {
+    margin-top: 100px;
+    width: 650px;
+    height: 730px;
+    margin-left: 100px;
+    /* 付箋 */
+    position: relative; /* これが重要！ */
+    display: inline-block; /* 画像のサイズに合わせる */
+}
+
+/* 1. 付箋本体 */
+.fusen-1 {
+  display: inline-block;
+  position: absolute;
+  top: 25%;
+  left: 60%;
+  /* 余白を少し狭くしました（上下 0.3em / 左右 1.0em） */
+  padding: .3em 1.0em; 
+  background-color: #62e20d;
+  color: #333333;
+  font-family: 'Caveat', cursive;
+  /* 文字を 30px から 22px に小さくしました */
+  font-size: 20px; 
+  text-decoration: none;
+  z-index: 10;
+  
+  transform: rotate(-15deg);
+  transform-style: preserve-3d;
+
+}
+
+a{
+  position: relative;
+  display: block;
+}
+
+
+/* 2. 右下だけ浮かせる影 */
+.fusen-1::before {
+  content: ""; 
+  position: absolute;
+  /* 本体が小さくなったので、影の位置も少し微調整 */
+  bottom: -2px;   
+  right: 3px;    
+  width: 50%;    
+  height: 10px;  /* 高さを少し低くしました */
+  
+  background-color: rgba(0, 0, 0, 0.5); 
+  filter: blur(4px); /* ぼかしも少し控えめに */
+  
+  transform: rotate(5deg) translateZ(-1px);
+  z-index: -2;
+}
+
+.fusen-3 {
+  display: inline-block;
+  position: absolute;
+  top: 10%;
+  left: 35%;
+  /* 余白を少し狭くしました（上下 0.3em / 左右 1.0em） */
+  padding: .3em 1.0em; 
+  background-color: #2cd3f0;
+  color: #333333;
+  font-family: 'Caveat', cursive;
+  /* 文字を 30px から 22px に小さくしました */
+  font-size: 20px; 
+  text-decoration: none;
+  z-index: 10;
+  
+  transform: rotate(-15deg);
+  transform-style: preserve-3d;
+
+}
+
+
+.fusen-3::before {
+  content: ""; 
+  position: absolute;
+  /* 本体が小さくなったので、影の位置も少し微調整 */
+  bottom: -2px;   
+  right: 3px;    
+  width: 50%;    
+  height: 10px;  /* 高さを少し低くしました */
+  
+  background-color: rgba(0, 0, 0, 0.5); 
+  filter: blur(4px); /* ぼかしも少し控えめに */
+  
+  transform: rotate(5deg) translateZ(-1px);
+  z-index: -1;
+}
+
+
+/* 反転付箋 */
+
+/* 2枚目の画像用：右側が密着して「左下」が浮くデザイン */
+.fusen-2 {
+  display: inline-block;
+  position: absolute;
+  top: 40%;   /* 配置する画像に合わせて調整してください */
+  left: 10%;  /* 配置する画像に合わせて調整してください */
+  padding: .3em 1.0em; 
+  background-color: #f74df7; /* 色を変えても可愛いです */
+  color: #333333;
+  font-family: 'Caveat', cursive;
+  font-size: 20px; 
+  text-decoration: none;
+  z-index: 10;
+  
+  /* 右上がりに傾ける（1枚目と逆向き） */
+  transform: rotate(15deg);
+  transform-style: preserve-3d;
+}
+
+/* 左下だけ浮かせる影の設定 */
+.fusen-2::before {
+  content: ""; 
+  position: absolute;
+  bottom: -2px;   
+  left: 3px;    /* 影を左側に配置 */
+  width: 50%;    
+  height: 10px;
+  background-color: rgba(0, 0, 0, 0.5); 
+  filter: blur(4px);
+  
+  /* 左下に流れるように逆向きに回転 */
+  transform: rotate(-5deg) translateZ(-1px);
+  z-index: -1;
+}
+
+.fusen-4 {
+  display: inline-block;
+  position: absolute;
+  top: 19%;   /* 配置する画像に合わせて調整してください */
+  left:15%;  /* 配置する画像に合わせて調整してください */
+  padding: .3em 1.0em; 
+  background-color: #fa55a8; /* 色を変えても可愛いです */
+  color: #333333;
+  font-family: 'Caveat', cursive;
+  font-size: 20px; 
+  text-decoration: none;
+  z-index: 10;
+  
+  /* 右上がりに傾ける（1枚目と逆向き） */
+  transform: rotate(18deg);
+  transform-style: preserve-3d;
+}
+
+/* 左下だけ浮かせる影の設定 */
+.fusen-4::before {
+  content: ""; 
+  position: absolute;
+  bottom: -2px;   
+  left: 3px;    /* 影を左側に配置 */
+  width: 50%;    
+  height: 10px;
+  background-color: rgba(0, 0, 0, 0.5); 
+  filter: blur(4px);
+  
+  /* 左下に流れるように逆向きに回転 */
+  transform: rotate(-5deg) translateZ(-1px);
+  z-index: -1;
+}
+
+
+
+.mochi{
+    margin-top: 50px;
+    width:500px;
+    height: 450px;
+    margin-left: 150px;
+}
+
+.burger{
+
+    margin-top: 30px;
+    width:600px;
+    height: 550px;
+
+}
+
+.uni{
+    width:700px;
+    height:650px;
+    margin-left: 30px;
+}
+
+.korokke{
+    margin-top:50px;
+    width:600px;
+    height:550px;
+    margin-right:100px;
+
+}
+    
+.gyoza{
+    margin-top: 50px;
+    width: 600px;
+    height:500px;
+    margin-left: 40px;
+}
+
+/* 小物画像 */
+.car-image{
+
+    transform: rotate(8deg);
+    position: absolute;
+    top: 1200px;
+    left: 600px; 
+    width: 300px;
+  }
+ .car-image img:hover {
+    animation: shake 0.9s infinite;
+  }
+  .woman-image{
+    position: absolute;
+  
+    top: 2000px; 
+    right: 50%;  
+    
+    width: 80px;
+    line-height: 0;
+    transform: rotate(-5deg);
+    z-index: 99;  } 
+
+ .woman-image:hover{
+    animation: shake 0.9s infinite;
+ }
+
+  .girl-image{
+    transform: rotate(8deg);
+  position: absolute;
+    top: 750px;  
+    left: 750px; 
+    width: 200px;
+    aspect-ratio: 1/1;
+ }
+
+/* 顔が変わる */
+ .girl-image:hover{
+     
+    transform-style: preserve-3d;
+    transition: transform .7s;
+  }
+ 
+  .girl-image img {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    left: 0;
+    position: absolute;
+    width: 100%;
+  }
+  /* 2枚目の画像は最初裏返し */
+  .girl-image img:last-of-type {
+    transform: rotateY( 180deg )rotate(8deg);
+  }
+  /* hoverすると2枚とも回転 */
+  .girl-image:hover {
+    transform: rotateY( 180deg )rotate(8deg);
+  }
+   
+
+
+/* 手書きライン位置 */
+.footer-line{
+    margin-top: 100px;
+    display: flex;
+    justify-content: center;
+}
+/* フッダー */
+.copyright{
+    text-align: center;
+    font-size: 10px;
+}
+
+body{
+    background-color: #FAF7E1;
+}
+
+/* TOPに戻る */
+.button04  {
+  width: 40px;
+  height: 80px;
+  position: fixed;
+  bottom: 10px;
+  right: 40px;
+  z-index: 10;
+}
+.button04 img {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+ 
+  color: #fff;
+}
+  .button04:hover {
+    transform: translateY(-5px);
+  }
+
+
+  .footer04 {
+    color: #808080;
+    background: #e5e5e5;
+    text-align: center;
+    padding: 30px;
+   }
+   .footer04 a {
+    color: #808080;
+    text-decoration: none;
+   }
+   .footer04 a:hover {
+    text-decoration: none;
+   }
+   .footer04 .menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+   }
+   .footer04 .menu li {
+    margin: 0;
+    padding: 0 20px;
+    border-right: 1px #808080 solid;
+   }
+   .footer04 .menu li:last-child {
+    border: none;
+   }
+   .footer04 .copyright {
+    margin: 0;
+    padding: 20px 0 0 0;
+   }
+   
+   @media only screen and (max-width: 599px) {
+   .footer04 .menu {
+    justify-content: flex-start;
+   }
+   .footer04 .menu li {
+    width: 50%;
+    box-sizing: border-box;
+    border: none;
+   }
+   .footer04 .menu li:nth-child(odd) {
+    border-right: 1px #808080 solid;
+   }
+   }
+
+
+@keyframes shake {
+    0% {
+        transform: rotate(-20deg) translateX(0);
+      }
+      50% {
+        transform: rotate(-18deg) translateX(15px);
+      }
+      100% {
+        transform: rotate(-20deg) translateX(0);
+      }  }
+

@@ -1,0 +1,257 @@
+@charset "utf-8";
+@import url('https://fonts.googleapis.com/css2?family=Caveat&display=swap');
+*,
+::before,
+::after{
+    padding: 0;
+    margin: 0;
+}
+
+    .page-background {
+        /* ↓ これらを追加して画面全体に広げる */
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1; /* 他の要素より後ろへ */
+        pointer-events: none; /* クリックを邪魔しないようにする */
+      
+        /* 元の設定 */
+        background-color: #FAF7E1;
+        opacity: 0.2;
+        background-size: 38px 38px;
+        background-image: repeating-linear-gradient(0deg, #9196ff, #9196ff 1.9px, #FAF7E1 1.9px, #FAF7E1);
+      }
+      
+
+
+.title{
+    
+    background-color: rgba(236, 236, 236, 0.596);
+
+    display: flex;
+    justify-content: space-between; 
+     /* 上下の高さを中央 */
+    align-items: center;  
+    
+    padding: 20px 50px; 
+}
+
+
+
+/* マウスを乗せると指のマークになる */
+.label {
+    cursor: pointer; 
+}
+
+/* メニューのリスト設定 */
+.site-menu ul {
+    display: flex;
+    align-items: center;          
+    padding: 30px 0;         
+    margin: 0;
+}
+
+.site-menu ul li {
+    margin-left: 30px;             
+    list-style: none;
+}
+
+ul,ol{
+    list-style: none;
+}
+
+a{  color: #8B8B8B;
+    font-family:'Caveat', cursive;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 30px;
+    text-decoration: none;
+}
+.button03 {
+    padding-bottom: 5px;
+    position: relative;
+  }
+
+.button03::before {
+    background: #d8d8d8;
+    content: '';
+    width: 100%;
+    height: 2px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    transform-origin: right top;
+    transform: scale(0, 1);
+    transition: transform .3s;
+  }
+  .button03:hover::before {
+    transform-origin: center top;
+    transform: scale(1, 1);
+  }
+
+
+
+
+/* 全体の背景色（画像に合わせる） */
+body {
+    background-color: #fcf8e8; 
+    color: #333;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.header_logo{
+    height: 310px;
+    background-image: url(./ta_img1/contact_img/sky.png);
+}
+
+
+
+/* タイトル部分 */
+
+.title p {
+    font-size: 2rem;
+    margin: 0;
+    color: #444;
+}
+
+.title h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    font-weight: normal;
+}
+
+/* フォームエリアのレイアウト */
+.form-area {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 項目名（左側） */
+.form-area dt {
+    width: 30%;
+    padding: 20px 0;
+    font-weight: bold;
+}
+
+/* 入力欄（右側） */
+.form-area dd {
+    width: 70%;
+    margin: 0;
+    padding: 10px 0;
+}
+
+/* 入力ボックスのデザイン */
+.input-text {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background-color: #e9e9e2; 
+    border-radius: 4px;
+    box-sizing: border-box; 
+    font-size: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* テキストエリアの調整 */
+textarea.input-text {
+    resize: vertical;
+}
+
+/* 送信ボタン */
+
+.form-submit {
+    text-align: center; 
+    margin-top: 40px;  
+    padding-bottom: 60px;
+    display: flex;
+    justify-content: center;
+}
+
+/* ボタン自体のデザイン */
+.submit-button {
+    background-color: #FF54A1; 
+    color: white;
+    border: none;
+    padding: 15px 80px;      
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 30px;    
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+
+    .submit-button:hover {
+    background-color: #e04a8e; 
+    transform: translateY(-2px); 
+    display: flex;
+    justify-content: center;
+    }
+    
+    
+    
+      .copyright{
+        text-align: center;
+        font-size: 10px;
+    }
+
+    
+    
+    
+  
+    .footer04 {
+      color: #808080;
+      background: #e5e5e5;
+      text-align: center;
+      padding: 30px;
+     }
+     .footer04 a {
+      color: #808080;
+      text-decoration: none;
+     }
+     .footer04 a:hover {
+      text-decoration:none;
+      
+     }
+     .footer04 .menu {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+     }
+     .footer04 .menu li {
+      margin: 0;
+      padding: 0 20px;
+      border-right: 1px #808080 solid;
+     }
+     .footer04 .menu li:last-child {
+      border: none;
+     }
+     .footer04 .copyright {
+      margin: 0;
+      padding: 20px 0 0 0;
+     }
+     
+     @media only screen and (max-width: 599px) {
+     .footer04 .menu {
+      justify-content: flex-start;
+     }
+     .footer04 .menu li {
+      width: 50%;
+      box-sizing: border-box;
+      border: none;
+     }
+     .footer04 .menu li:nth-child(odd) {
+      border-right: 1px #808080 solid;
+     }
+     }
+    
+    
+
+
